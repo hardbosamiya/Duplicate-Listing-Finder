@@ -207,6 +207,3 @@ Or push the repository to GitHub and import it at vercel.com/new. Next.js is det
 `data/listings.csv` and `outputs/detailed_results.csv` are excluded by `.gitignore` and `.vercelignore`, because the brief does not say whether the data may be made public. Without the file, the deployed app offers the synthetic demo and CSV upload, and the dataset tests are skipped.
 
 If you have permission to publish it, remove those two lines from both files. The "Assessment dataset" option then appears by itself.
-#   D u p l i c a t e - L i s t i n g - F i n d e r 
- 
- 
