@@ -2,6 +2,10 @@
 
 **Intelligent Product Matching and Deduplication**
 
+**Live demo: [duplicate-listing-finder.vercel.app](https://duplicate-listing-finder.vercel.app/)**
+
+The demo opens with a small synthetic dataset. Select **Upload CSV** to analyze your own file, such as [`samples/test-listings.csv`](samples/test-listings.csv).
+
 Many sellers list the same product, each with their own title. This service reads the listings, groups the ones that are the same product, and reports how many distinct products it found and how sure it is.
 
 | Result on the supplied 500 listings | |
