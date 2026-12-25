@@ -53,6 +53,7 @@ So similarity only *proposes* matches. Structured attributes get a veto.
 - Upload a CSV, or analyze the bundled dataset or a synthetic demo.
 - Overview with counts, confidence distribution, data validation and a review queue.
 - Searchable, filterable product groups with price comparison and an explanation for each group.
+- Price Comparison: every product with two or more listings, sellers sorted cheapest first, with potential savings. See [Price comparison](#price-comparison).
 - Match Inspector: compare any two listings using the same scoring code as the grouping.
 - `groups.csv` download.
 
@@ -62,7 +63,7 @@ One Next.js (App Router) and TypeScript application with React, Tailwind CSS, Lu
 
 ```
 app/            page, POST /api/analyze, GET /api/dataset
-components/     dashboard, groups table, group details, match inspector, methodology
+components/     dashboard, groups table, group details, price comparison, match inspector, methodology
 lib/
   csv.ts            parsing, validation, export
   preprocessing.ts  normalisation, typo rules, character n-grams, brand map
@@ -71,9 +72,10 @@ lib/
   similarity.ts     fuzzy score, attribute and model comparison, final decision
   grouping.ts       complete-linkage grouping
   matcher.ts        the pipeline
+  pricing.ts        price comparison and savings
   config.ts         every weight and threshold
 scripts/        generate-results.ts, audit.ts
-tests/          text, matching, CSV and API, full dataset
+tests/          text, matching, pricing, CSV and API, full dataset
 ```
 
 `POST /api/analyze` accepts multipart form data (`file`), JSON (`{"csv": "..."}`) or raw `text/csv`. Nothing is stored on the server. Limits are 4 MB and 3,000 listings per file.
@@ -135,6 +137,17 @@ A listing that leaves out a specification joins a product only if exactly one pr
 
 One doubtful member therefore lowers the whole group. A score of 1.00 means the normalised text and attributes are identical. It does not mean 100% certainty. Single listings have no confidence value.
 
+## Price comparison
+
+The Price Comparison tab uses the groups the matcher already produced. It does not affect matching or `groups.csv`.
+
+```
+potential savings  = highest price - lowest price
+savings percentage = potential savings / highest price x 100
+```
+
+Missing, invalid and zero prices are shown as "No valid price" and left out of every calculation. Savings need at least two valid prices. The averages on the summary cards are per product, so a product with many listings does not count more than others.
+
 ## What counts as the same product
 
 The brief leaves this open, so these are my decisions:
@@ -150,7 +163,7 @@ The brief leaves this open, so these are my decisions:
 
 ## Validation
 
-- **Tests:** 65 pass. They cover typos, word order, formats, every conflict type, missing data, transitive conflicts, determinism, CSV output and the API.
+- **Tests:** 70 pass. They cover prices, typos, word order, formats, every conflict type, missing data, transitive conflicts, determinism, CSV output and the API.
 - **Output:** 500 rows, two columns, every ID exactly once, no blanks.
 - **No conflicts in groups:** a test asserts that every group has one model and one value for each attribute. This uses the engine's own extraction, so it cannot catch an attribute the engine fails to read.
 - **Attribute coverage:** the audit counts how often each attribute is found per product type. This exposed a real bug during development. Bed size was missed when it appeared only in `details`, so King and Double sheets were merged. It is fixed and has a regression test.
@@ -194,5 +207,6 @@ Or push the repository to GitHub and import it at vercel.com/new. Next.js is det
 `data/listings.csv` and `outputs/detailed_results.csv` are excluded by `.gitignore` and `.vercelignore`, because the brief does not say whether the data may be made public. Without the file, the deployed app offers the synthetic demo and CSV upload, and the dataset tests are skipped.
 
 If you have permission to publish it, remove those two lines from both files. The "Assessment dataset" option then appears by itself.
-#   D u p l i c a t e - L i s t i n g - F i n d e r  
+#   D u p l i c a t e - L i s t i n g - F i n d e r 
+ 
  

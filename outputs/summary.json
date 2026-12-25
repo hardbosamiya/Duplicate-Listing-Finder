@@ -1,0 +1,32 @@
+{
+  "totalListings": 500,
+  "distinctProducts": 170,
+  "duplicateGroups": 128,
+  "singletonGroups": 42,
+  "listingsInDuplicateGroups": 458,
+  "redundantListings": 330,
+  "averageConfidence": 0.9809539607930028,
+  "minimumConfidence": 0.8496072816217586,
+  "candidatePairs": 12804,
+  "matchedPairs": 698,
+  "ambiguousMatches": 2,
+  "processingMs": 351,
+  "excludedRows": 0,
+  "validationIssues": 0,
+  "ambiguousPairs": [
+    {
+      "a": "L-159",
+      "b": "L-232",
+      "groupA": "G101",
+      "groupB": "G126",
+      "score": 0.84
+    },
+    {
+      "a": "L-379",
+      "b": "L-394",
+      "groupA": "G154",
+      "groupB": "G158",
+      "score": 0.839
+    }
+  ]
+}

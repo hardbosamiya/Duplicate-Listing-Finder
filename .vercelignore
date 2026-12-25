@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.vercel
+*.log
+.DS_Store
+
+# Assessment data stays private until you decide otherwise. See "Publishing the dataset" in the README.
+/data/listings.csv
+/outputs/detailed_results.csv
